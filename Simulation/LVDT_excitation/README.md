@@ -12,10 +12,6 @@ The default transient is 5 ms with a 50 ns maximum timestep. The plot settings s
 
 - 10 kHz excitation; ideal 12-bit DAC, 3.0 V reference, 640 kS/s, 1.28 V peak about 1.5 V, 20 ns assumed transition.
 - 200 ohm nominal resistive load, with 1 nH and 1 pF numerical fixtures. Edit their values directly for a different load.
-- Physical circuit and component values retained from V6; based on Excitation.SchDoc, LVDT(4).pdf page 6. RP1000 assumed at 600 ohms. BCX53-16 model is a proxy for BCX53-10. Ideal supply and DAC model limitations apply.
-- The intended output is approximately 20 Vpp, not a verified result.
-
-Optional frequency response: replace the active `.tran` with `.ac dec 100 10 10Meg`; comment out transient-only `.four` and `.meas` directives. The DAC already has AC amplitude 1. Plot `V(OUT)/V(DAC)` or `V(FILTER_OUT)/V(DAC)`.
 
 ## Validation status
 
