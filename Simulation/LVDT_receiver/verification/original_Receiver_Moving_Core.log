@@ -1,0 +1,22 @@
+LTspice 24.1.10 for Windows
+Circuit: D:\PCB_Projects\LVDT\Simulation\LVDT_Receiver_LTspice\Receiver_Moving_Core.net
+Start Time: Sun Oct 18 00:24:39 2026
+Options: plotwinsize=0 numdgt=15 reltol=1e-5 abstol=1e-10 vntol=1e-7
+solver = Normal
+Maximum thread count: 8
+tnom = 27
+temp = 25
+method = trap
+abstol = 1e-10
+reltol = 1e-05
+volttol = 1e-07
+Direct Newton iteration for .op point succeeded.
+Total elapsed time: 9.199 seconds.
+
+Files loaded:
+D:\PCB_Projects\LVDT\Simulation\LVDT_Receiver_LTspice\Receiver_Moving_Core.net
+D:\PCB_Projects\LVDT\Simulation\LVDT_Receiver_LTspice\models\Moving_LVDT.lib
+D:\PCB_Projects\LVDT\Simulation\LVDT_Receiver_LTspice\models\INA821.LIB
+D:\PCB_Projects\LVDT\Simulation\LVDT_Receiver_LTspice\models\OPAx192.LIB
+D:\PCB_Projects\LVDT\Simulation\LVDT_Receiver_LTspice\models\THS4551.lib
+

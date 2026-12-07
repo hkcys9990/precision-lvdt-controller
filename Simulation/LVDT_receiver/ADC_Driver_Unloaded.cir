@@ -1,0 +1,26 @@
+* Standalone unloaded THS4551 baseline for comparison with ADC_Driver_Load.cir.
+* Filter output replaced by a stiff 4.54 Vpk 10 kHz sine, matching the main static run.
+* Approximate 5pF S/H load per input; assumed 1k switch, reset-to-VCM stress.
+.include "models/THS4551.lib"
+.param RGIN=2k RFFDA=1.1k Fsamp=320k Tacq=294.117647n Csample=5p Rsw=1k
+V33 V33 0 3.3
+VREF15 VCM 0 1.5
+VFILT FILT_OUT 0 SINE(0 4.54 10k)
+RGIN_P FILT_OUT FDA_IP {RGIN}
+RGIN_N 0 FDA_IN {RGIN}
+RFFDA_P FDA_N FDA_IP {RFFDA}
+RFFDA_N FDA_P FDA_IN {RFFDA}
+XFDA FDA_IP FDA_IN FDA_P FDA_N VCM V33 0 THS4551
+* ADC reservoir/filter: symmetric output isolation and differential charge reservoir.
+RISO_P FDA_P ADC_P 22
+RISO_N FDA_N ADC_N 22
+CDIFF ADC_P ADC_N 1n
+CPIN_P ADC_P 0 5p
+CPIN_N ADC_N 0 5p
+CDECD V33 0 100n
+CDECB V33 0 1u
+.save V(FILT_OUT) V(FDA_P) V(FDA_N) V(ADC_P) V(ADC_N) V(VCM)
+.temp 25
+.options plotwinsize=0 numdgt=15 reltol=1e-6 abstol=1e-11 vntol=1e-8
+.tran 0 120u 0 5n
+.end

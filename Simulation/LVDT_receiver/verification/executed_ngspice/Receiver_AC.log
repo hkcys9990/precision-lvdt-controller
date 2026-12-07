@@ -1,0 +1,32 @@
+Note: can't find the initialization file spinit.
+
+Note: Compatibility modes selected: ps
+
+
+Circuit: * lvdt receiver: moving three-winding sensor -> ina821 -> 2nd-order lpf -> ths4551 -> adc pins
+
+ASCII raw file "/workspace/scratch/55f55044e03f/lvdt_rx_work/runs/Receiver_AC.raw"
+Reducing trtol to 1 for xspice 'A' devices
+Doing analysis at TEMP = 25.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+No. of Data Columns : 22  
+
+No. of Data Rows : 401
+
+Total analysis time (seconds) = 0.593
+
+Total elapsed time (seconds) = 0.673 
+
+Total DRAM available = 9990.516 MB.
+DRAM currently available = 9456.062 MB.
+Maximum ngspice program size =   24.023 MB.
+Current ngspice program size =   12.512 MB.
+
+Shared ngspice pages =    7.863 MB.
+Text (code) pages =    6.156 MB.
+Stack = 0 bytes.
+Library pages =    4.781 MB.
+

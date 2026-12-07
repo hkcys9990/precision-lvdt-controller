@@ -1,0 +1,246 @@
+{
+  "execution_engine": "ngspice 42, PSpice compatibility, KLU",
+  "native_LTspice_executed": false,
+  "temperature_C": 25,
+  "ADC_VREF_V": 3.0,
+  "ADC_VOCM_V": 1.5,
+  "driver_supply_V": 3.3,
+  "coil_parameters": "illustrative, not measured; see README",
+  "14_bit_ENOB_verified": false,
+  "noise_analysis_completed": false,
+  "static_measurement_window_s": [
+    0.0005,
+    0.001
+  ],
+  "motion_measurement_window_s": [
+    0.002,
+    0.012
+  ],
+  "static_positive_5mm": {
+    "v(xcore)": [
+      5.0,
+      5.0
+    ],
+    "v(exc)": [
+      -9.999992600266165,
+      9.999992600266145
+    ],
+    "v(sa)": [
+      -6.884323001378136,
+      6.881052880710687
+    ],
+    "v(sb)": [
+      -2.338047346893104,
+      2.337472899835666
+    ],
+    "v(ina_out)": [
+      -4.546253721504256,
+      4.543605828307199
+    ],
+    "v(filt_out)": [
+      -4.542217891862118,
+      4.540048582048242
+    ],
+    "v(adc_p)": [
+      0.2500603382156862,
+      2.749128543305345
+    ],
+    "v(adc_n)": [
+      0.2520674252672059,
+      2.748215832402617
+    ],
+    "Vdiff_range_V": [
+      -2.4981547539996907,
+      2.4970590324958604
+    ],
+    "VCM_range_V": [
+      1.4986927899156994,
+      1.5010429832122874
+    ],
+    "ADC_pins_in_0_to_3V": true,
+    "rows": 20093,
+    "end_time_s": 0.001
+  },
+  "static_negative_5mm": {
+    "v(xcore)": [
+      -5.0,
+      -5.0
+    ],
+    "v(exc)": [
+      -9.999999616733946,
+      9.999999616733952
+    ],
+    "v(sa)": [
+      -2.33804864989601,
+      2.337472528380436
+    ],
+    "v(sb)": [
+      -6.884322905081928,
+      6.881051293272904
+    ],
+    "v(ina_out)": [
+      -4.54344052086365,
+      4.546266580028117
+    ],
+    "v(filt_out)": [
+      -4.539883658295529,
+      4.542231819356032
+    ],
+    "v(adc_p)": [
+      0.2507016709215447,
+      2.749729700063323
+    ],
+    "v(adc_n)": [
+      0.2514686384282983,
+      2.747573493287104
+    ],
+    "Vdiff_range_V": [
+      -2.4968718223655593,
+      2.498261061635025
+    ],
+    "VCM_range_V": [
+      1.4986930986645393,
+      1.501043261262444
+    ],
+    "ADC_pins_in_0_to_3V": true,
+    "rows": 20106,
+    "end_time_s": 0.001
+  },
+  "static_null": {
+    "v(xcore)": [
+      0.0,
+      0.0
+    ],
+    "v(exc)": [
+      -9.999999949806181,
+      9.999999949806181
+    ],
+    "v(sa)": [
+      -4.414289525594671,
+      4.411848068045609
+    ],
+    "v(sb)": [
+      -4.414289514338154,
+      4.411848079284987
+    ],
+    "v(ina_out)": [
+      -7.294814352281845e-05,
+      0.0001592915862667865
+    ],
+    "v(filt_out)": [
+      -7.068524429594863e-05,
+      0.0001613821489065465
+    ],
+    "v(adc_p)": [
+      1.499872970943877,
+      1.499936826460192
+    ],
+    "v(adc_n)": [
+      1.499799280327791,
+      1.499863061189168
+    ],
+    "Vdiff_range_V": [
+      9.909824743026263e-06,
+      0.0001375460806380957
+    ],
+    "VCM_range_V": [
+      1.4998680047128659,
+      1.499868066128725
+    ],
+    "ADC_pins_in_0_to_3V": true,
+    "rows": 20091,
+    "end_time_s": 0.001
+  },
+  "moving_4mm_100Hz": {
+    "v(xcore)": [
+      -3.999999999784785,
+      3.999999999784785
+    ],
+    "v(exc)": [
+      -9.99999461964099,
+      9.999994619640797
+    ],
+    "v(sa)": [
+      -6.340306656018623,
+      6.340414775889184
+    ],
+    "v(sb)": [
+      -6.340306647153449,
+      6.340414791620217
+    ],
+    "v(ina_out)": [
+      -3.606995725572965,
+      3.607156665819946
+    ],
+    "v(filt_out)": [
+      -3.604189528655381,
+      3.604355173179055
+    ],
+    "v(adc_p)": [
+      0.5081672992270967,
+      2.491663258560579
+    ],
+    "v(adc_n)": [
+      0.5092351715652239,
+      2.490406350068257
+    ],
+    "Vdiff_range_V": [
+      -1.9822390508411605,
+      1.9824280869953552
+    ],
+    "VCM_range_V": [
+      1.498935565833878,
+      1.50080053132986
+    ],
+    "ADC_pins_in_0_to_3V": true,
+    "rows": 120109,
+    "end_time_s": 0.012
+  },
+  "positive_full_stroke_carrier_fit": {
+    "amplitude_Vpk": 2.496870278145565,
+    "phase_deg_relative_sine_excitation": -8.672679801151812,
+    "DC_offset_V": -0.00036530770998748774
+  },
+  "postprocessing": {
+    "rate_sps": 320000,
+    "samples_per_carrier": 32,
+    "algorithm": "one-carrier sine/cosine projection, rotated to +5mm static phase; no ADC quantization",
+    "max_quadrature_Vpk": 0.03228685167381556
+  },
+  "AC_10kHz": {
+    "INA": {
+      "gain": 1.0000742230582482,
+      "phase_deg": -0.7649674946379814
+    },
+    "filter": {
+      "gain": 0.9992196912094256,
+      "phase_deg": -16.658238225308903
+    },
+    "FDA_plus_output_RC": {
+      "gain": 0.5499965481432206,
+      "phase_deg": -0.16554031127049026
+    }
+  },
+  "coil_L_matrix": {
+    "min_eigenvalue_H": 0.0017285959178650352,
+    "grid_points": 1001,
+    "stroke_mm": [
+      -5,
+      5
+    ]
+  },
+  "ADC_driver_loading_fixture": {
+    "scope": "standalone THS4551 driver only, driven by a stiff 4.54 Vpk 10 kHz source; not the entire LVDT chain with switching ADC",
+    "sampling_model": "5pF per input, assumed Ron=1k, reset-to-VCM stress; not a transistor-level STM32 SAR model",
+    "sample_rate_sps": 320000,
+    "acquisition_time_s": 2.94117647e-07,
+    "measured_samples": 36,
+    "measurement": "2ns before acquisition pulse starts falling, samples after 10us",
+    "max_pin_differential_error_relative_unloaded_V": 1.935217747983664e-05,
+    "max_hold_minus_pin_difference_V": 0.0007836286343402971,
+    "max_hold_difference_after_5ns_aperture_delay_V": 1.9944577485331294e-05,
+    "differential_14bit_LSB_V": 0.0003662109375,
+    "half_14bit_LSB_V": 0.00018310546875,
+    "note": "Ron*Cs=5ns causes deterministic tracking lag. It is not white noise or ENOB. All references ideal; no ADC conversion errors modeled."
+  }
+}

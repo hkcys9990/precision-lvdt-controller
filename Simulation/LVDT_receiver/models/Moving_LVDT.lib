@@ -1,0 +1,54 @@
+* Three-winding LVDT electrical model with imposed mechanical position.
+* Developed for this project. Illustrative parameters, NOT a measured sensor.
+* Pin order: primary+, primary-, secondary1 dot, center tap, secondary2 dot, position.
+* Position node: 1 V = 1 mm; XFS is positive half-stroke in mm.
+* Magnetic law: flux_linkage = L(x)*current, voltage = d(flux_linkage)/dt.
+* The flux-state formulation includes dM/dt and reciprocal load reflection.
+* It does NOT contain an ideal transformer followed by an output-amplitude multiplier.
+.SUBCKT MOVING_LVDT P N S1 CT S2 X PARAMS: XFS=5 LP0=5m LS0=5m RP=50 RS=75 K0=.45 KS=.20 KSS=.15 RCORE=5k FLUXSCALE=5u
+.func LVDT_u(q) {limit(q/XFS,-1,1)}
+.func LVDT_a(q) {LP0*(1-.05*q*q)}
+.func LVDT_d(q) {LS0*(1+.10*q)}
+.func LVDT_f(q) {LS0*(1-.10*q)}
+.func LVDT_b(q) {(K0+KS*q)*sqrt(LVDT_a(q)*LVDT_d(q))}
+.func LVDT_c(q) {(K0-KS*q)*sqrt(LVDT_a(q)*LVDT_f(q))}
+.func LVDT_e(q) {KSS*sqrt(LVDT_d(q)*LVDT_f(q))}
+.func LVDT_delta(q) {(1-KSS)*(1+KSS-2*K0*K0)-2*(1+KSS)*KS*KS*q*q}
+.func LVDT_inv11(q) {(1-KSS*KSS)/(LVDT_a(q)*LVDT_delta(q))}
+.func LVDT_inv22(q) {(1-(K0-KS*q)*(K0-KS*q))/(LVDT_d(q)*LVDT_delta(q))}
+.func LVDT_inv33(q) {(1-(K0+KS*q)*(K0+KS*q))/(LVDT_f(q)*LVDT_delta(q))}
+.func LVDT_inv12(q) {((K0-KS*q)*KSS-K0-KS*q)/(sqrt(LVDT_a(q)*LVDT_d(q))*LVDT_delta(q))}
+.func LVDT_inv13(q) {((K0+KS*q)*KSS-K0+KS*q)/(sqrt(LVDT_a(q)*LVDT_f(q))*LVDT_delta(q))}
+.func LVDT_inv23(q) {(K0*K0-KS*KS*q*q-KSS)/(sqrt(LVDT_d(q)*LVDT_f(q))*LVDT_delta(q))}
+RPW P MP {RP}
+RS1 S1 M1 {RS}
+RS2 S2 M2 {RS}
+RLOSS MP N {RCORE}
+CP P N 100p
+CS1 S1 CT 80p
+CS2 S2 CT 80p
+CPS1 P S1 15p
+CPS2 P S2 15p
+CSS S1 S2 10p
+* Internal capacitors are numerical integrators, not physical capacitance.
+* Flux linkage [V.s] = FLUXSCALE * internal state voltage.
+* Scaling improves conditioning at nanosecond ADC sampling transitions.
+CFLUXP FLUXP 0 {FLUXSCALE}
+CFLUX1 FLUX1 0 {FLUXSCALE}
+CFLUX2 FLUX2 0 {FLUXSCALE}
+* Revision 2: explicit DC returns for LTspice floating-node checking.
+* These resistors shunt numerical flux states, not physical winding ports.
+* Default leakage time constant: 1G * 5u = 5000 seconds.
+RFLUXP FLUXP 0 1G
+RFLUX1 FLUX1 0 1G
+RFLUX2 FLUX2 0 1G
+GFLUXP 0 FLUXP MP N 1
+GFLUX1 0 FLUX1 M1 CT 1
+GFLUX2 0 FLUX2 M2 CT 1
+BIP MP N I={FLUXSCALE*(LVDT_inv11(LVDT_u(V(X)))*V(FLUXP)+LVDT_inv12(LVDT_u(V(X)))*V(FLUX1)+LVDT_inv13(LVDT_u(V(X)))*V(FLUX2))}
+BI1 M1 CT I={FLUXSCALE*(LVDT_inv12(LVDT_u(V(X)))*V(FLUXP)+LVDT_inv22(LVDT_u(V(X)))*V(FLUX1)+LVDT_inv23(LVDT_u(V(X)))*V(FLUX2))}
+BI2 M2 CT I={FLUXSCALE*(LVDT_inv13(LVDT_u(V(X)))*V(FLUXP)+LVDT_inv23(LVDT_u(V(X)))*V(FLUX1)+LVDT_inv33(LVDT_u(V(X)))*V(FLUX2))}
+* Diagnostic node voltages, in mH, accessible as XCOIL:MPS1_MH in LTspice.
+BM1 MPS1_MH 0 V={1e3*LVDT_b(LVDT_u(V(X)))}
+BM2 MPS2_MH 0 V={1e3*LVDT_c(LVDT_u(V(X)))}
+.ENDS MOVING_LVDT

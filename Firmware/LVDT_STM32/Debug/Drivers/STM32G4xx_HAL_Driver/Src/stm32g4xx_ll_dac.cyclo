@@ -1,0 +1,6 @@
+../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_dac.h:2091:26:LL_DAC_IsEnabled	2
+../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_bus.h:581:22:LL_AHB2_GRP1_ForceReset	1
+../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_bus.h:623:22:LL_AHB2_GRP1_ReleaseReset	1
+../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_ll_dac.c:216:13:LL_DAC_DeInit	5
+../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_ll_dac.c:293:13:LL_DAC_Init	4
+../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_ll_dac.c:398:6:LL_DAC_StructInit	1

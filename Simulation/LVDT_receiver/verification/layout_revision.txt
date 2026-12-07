@@ -1,0 +1,8 @@
+Static comparison against uploaded ASC and ASY files: PASS
+Moving Core: 96 pins, 25 nets.
+Static: 94 pins, 24 nets.
+Each schematic: flags 94 -> 60.
+All instance attributes and active directives unchanged.
+Five nonpolar components reversed; normalized connectivity identical.
+THS4551 VOCM lead moved; pin order unchanged.
+Native LTspice execution: NOT RUN.

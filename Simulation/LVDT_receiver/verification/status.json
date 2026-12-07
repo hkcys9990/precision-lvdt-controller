@@ -1,0 +1,71 @@
+{
+  "date": "2026-10-17",
+  "completed_simulations": [
+    {
+      "case": "Receiver_Static",
+      "status": "completed",
+      "rows": 20093,
+      "engine": "ngspice 42, KLU",
+      "scope": "complete LVDT receiver through ADC input pins"
+    },
+    {
+      "case": "Receiver_Static_Negative",
+      "status": "completed",
+      "rows": 20106,
+      "engine": "ngspice 42, KLU",
+      "scope": "complete LVDT receiver through ADC input pins"
+    },
+    {
+      "case": "Receiver_Null",
+      "status": "completed",
+      "rows": 20091,
+      "engine": "ngspice 42, KLU",
+      "scope": "complete LVDT receiver through ADC input pins"
+    },
+    {
+      "case": "Receiver_Moving_Core",
+      "status": "completed",
+      "rows": 120109,
+      "engine": "ngspice 42, KLU",
+      "scope": "complete LVDT receiver through ADC input pins"
+    },
+    {
+      "case": "Receiver_AC",
+      "status": "completed",
+      "rows": 401,
+      "engine": "ngspice 42, KLU",
+      "scope": "complete LVDT receiver through ADC input pins"
+    },
+    {
+      "case": "ADC_Driver_Load",
+      "status": "completed",
+      "rows": 40049,
+      "engine": "ngspice 42, KLU",
+      "scope": "standalone FDA loading fixture"
+    },
+    {
+      "case": "ADC_Driver_Unloaded",
+      "status": "completed",
+      "rows": 24329,
+      "engine": "ngspice 42, KLU",
+      "scope": "standalone FDA loading fixture"
+    }
+  ],
+  "native_LTspice": {
+    "status": "not_executed",
+    "reason": "Windows runtime unavailable in this environment; ASC/ASY/CIR supplied and statically checked"
+  },
+  "full_chain_with_switching_ADC": {
+    "status": "not_completed",
+    "reason": "240 s runtime limit; reported switched-load results use separate driver fixture"
+  },
+  "noise_analysis": {
+    "status": "not_completed",
+    "reason": "ngspice 42 KLU does not support noise; SPARSE macro-model DC solve did not converge"
+  },
+  "14_bit_ENOB": {
+    "status": "not_verified"
+  },
+  "vendor_models": "unmodified; hashes in MODEL_SOURCES.json",
+  "schematic_checks": "pin order, component inventory, and complete drawn-wire connectivity against canonical CIR; not a native LTspice generated netlist"
+}

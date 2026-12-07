@@ -1,0 +1,7 @@
+Receiver_Moving_Core.asc: 38 components, model pin order, value/net agreement and complete drawn-wire chains PASS
+Receiver_Static.asc: 38 components, model pin order, value/net agreement and complete drawn-wire chains PASS
+All root-level CIR relative includes resolve: PASS
+All three vendor macros byte-identical to downloaded/extracted originals: PASS
+Portable Python helpers syntax: PASS; clean-folder Receiver_Null run and both plotting helpers also completed
+All reported full-chain steady-state ADC pin waveforms remain 0..3 V under stated assumed parameters: PASS
+Native LTspice execution, complete-chain switching ADC, noise and 14-bit ENOB are NOT verified; see status.json

@@ -1,0 +1,30 @@
+{
+  "models/INA821.LIB": {
+    "part": "INA821",
+    "source": "https://www.ti.com/lit/zip/sbomaq6",
+    "revision": "Final 1.1; 07DEC2022; SBOMAQ6B",
+    "changes": "None; byte-identical extracted TI file.",
+    "sha256": "3d508e6f6650d63b3ccf40d1fc3a1a0821f49d47fa3b6ac6043822397a80fa6a"
+  },
+  "models/OPAx192.LIB": {
+    "part": "OPA192 / OPAx192",
+    "source": "https://www.ti.com/lit/zip/sbom862",
+    "revision": "Final 1.7; 26AUG2022; SBOM862F",
+    "changes": "None; byte-identical extracted TI file.",
+    "sha256": "1c438e45e978ffaf5aa13c7e2bb18ad5da70259775522ec41f47633a5db99033"
+  },
+  "models/THS4551.lib": {
+    "part": "THS4551",
+    "source": "https://www.ti.com/lit/zip/sbomb92",
+    "revision": "Rev A; 06-10-2021; SBOMB92B",
+    "changes": "None; byte-identical extracted TI file.",
+    "sha256": "0a8c0db4398d7849ef46ba831bac4bc5f09352c9ead3a7be6a3a7e36d5a21527"
+  },
+  "models/Moving_LVDT.lib": {
+    "part": "Illustrative reciprocal moving three-winding LVDT",
+    "source": "Developed for this project",
+    "revision": "2026-10-17",
+    "changes": "Custom flux-state magnetic model; assumed parameters, not a vendor sensor model.",
+    "sha256": "9b8fe15e60ba345e721147fd359f21b8f387caeaabcdcb469e891162b2eeb43d"
+  }
+}

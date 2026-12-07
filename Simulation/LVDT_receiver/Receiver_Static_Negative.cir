@@ -1,0 +1,58 @@
+* LVDT receiver: moving three-winding sensor -> INA821 -> 2nd-order LPF -> THS4551 -> ADC pins
+* User references: VREF+=3.0 V, VOCM=1.5 V. VDDA/driver supply assumed 3.3 V.
+.include "models/Moving_LVDT.lib"
+.include "models/INA821.LIB"
+.include "models/OPAx192.LIB"
+.include "models/THS4551.lib"
+.param Fexc=10k ExcPk=10 Xpos=-5 Xamp=4 Fmove=100
+.param RGIN=2k RFFDA=1.1k Vadc=3 Vcm=1.5
+.param Fsamp=320k Tacq=294.117647n Csample=5p Rsw=1k
+VPLUS VP 0 12
+VMINUS VN 0 -12
+V33 V33 0 3.3
+VREF3 REF3 0 {Vadc}
+VREF15 VCM 0 {Vcm}
+VEXC EXC 0 SINE(0 {ExcPk} {Fexc}) AC 1
+VX XCORE 0 {Xpos}
+* The secondary center tap is grounded in this assumed five-wire sensor configuration.
+XCOIL EXC 0 SA 0 SB XCORE MOVING_LVDT
+CCABLE SA SB 470p
+CCABLEA SA 0 100p
+CCABLEB SB 0 100p
+RINA_P SA IP 100
+RINA_N SB IN 100
+RBIAS_P IP 0 1Meg
+RBIAS_N IN 0 1Meg
+CINDIFF IP IN 100p
+* INA gain = 1: RG+ and RG- are open, not shorted.
+XINA IP IN VP VN INA_OUT 0 RGP RGN INA821
+* Unity-gain Sallen-Key LPF: f0=49.80 kHz, Q=0.7071 ideal.
+RFILT1 INA_OUT F1 2.26k
+RFILT2 F1 F2 2.26k
+CFILT1 F1 FILT_OUT 2n
+CFILT2 F2 0 1n
+XFILT F2 FILT_OUT VP VN FILT_OUT OPAx192
+* Single-ended to fully differential: positive polarity, differential gain RFFDA/RGIN=0.55.
+RGIN_P FILT_OUT FDA_IP {RGIN}
+RGIN_N 0 FDA_IN {RGIN}
+RFFDA_P FDA_N FDA_IP {RFFDA}
+RFFDA_N FDA_P FDA_IN {RFFDA}
+XFDA FDA_IP FDA_IN FDA_P FDA_N VCM V33 0 THS4551
+* ADC reservoir/filter: symmetric output isolation and differential charge reservoir.
+RISO_P FDA_P ADC_P 22
+RISO_N FDA_N ADC_N 22
+CDIFF ADC_P ADC_N 1n
+CPIN_P ADC_P 0 5p
+CPIN_N ADC_N 0 5p
+CDECI_P VP 0 100n
+CDECI_N 0 VN 100n
+CDECF_P VP 0 1u
+CDECF_N 0 VN 1u
+CDECD V33 0 100n
+CDECB V33 0 1u
+* Reference sources are ideal: actual reference noise/impedance is not specified.
+.temp 25
+.options plotwinsize=0 numdgt=15 reltol=1e-5 abstol=1e-10 vntol=1e-7
+.save V(XCORE) V(EXC) V(SA) V(SB) V(IP) V(IN) V(INA_OUT) V(F1) V(F2) V(FILT_OUT) V(FDA_IP) V(FDA_IN) V(FDA_P) V(FDA_N) V(ADC_P) V(ADC_N) V(VCM) V(REF3) I(VEXC) V(XCOIL:MPS1_MH) V(XCOIL:MPS2_MH)
+.tran 0 1m 0 50n
+.end

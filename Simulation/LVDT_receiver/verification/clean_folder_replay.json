@@ -1,0 +1,8 @@
+{
+  "case": "Receiver_Null",
+  "engine": "ngspice 42, KLU",
+  "status": "completed",
+  "portable_simulation_helper": "passed in separate folder using delivered models and local XSPICE modules",
+  "plot_results.py": "completed with saved successful run data",
+  "plot_adc.py": "completed with saved successful run data"
+}

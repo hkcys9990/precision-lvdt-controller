@@ -1,0 +1,35 @@
+!SESSION 2026-12-07 21:30:12.087 -----------------------------------------------
+eclipse.buildId=Version 2.1.1
+java.version=21.0.9
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_US
+Command-line arguments:  -os win32 -ws win32 -arch x86_64
+
+!ENTRY com.st.stm32cube.ide.mcu.informationcenter 1 1 2026-12-07 21:30:40.384
+!MESSAGE Log4j2 initialized with config file D:\PCB_Projects\LVDT\Firmware\ws\.metadata\.log4j2.xml
+
+!ENTRY com.st.stm32cube.ide.mcu.ide 1 1 2026-12-07 21:30:44.272
+!MESSAGE Started RMI Server, listening on port 41337
+
+!ENTRY com.st.stm32cube.ide.mpu.remote.serial 1 1 2026-12-07 21:30:56.690
+!MESSAGE Executed PowerShell command powershell.exe -Command "Get-CimInstance -ClassName Win32_SerialPort | Select-Object -ExpandProperty DeviceID":
+COM4
+COM8
+COM3
+COM9
+
+
+!ENTRY com.st.stm32cube.ide.mpu.remote.serial 1 1 2026-12-07 21:30:56.691
+!MESSAGE port: COM4
+
+!ENTRY com.st.stm32cube.ide.mpu.remote.serial 1 1 2026-12-07 21:30:56.692
+!MESSAGE port: COM8
+
+!ENTRY com.st.stm32cube.ide.mpu.remote.serial 1 1 2026-12-07 21:30:56.692
+!MESSAGE port: COM3
+
+!ENTRY com.st.stm32cube.ide.mpu.remote.serial 1 1 2026-12-07 21:30:56.692
+!MESSAGE port: COM9
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-12-07 21:31:35.212
+!MESSAGE Indexed 'LVDT_STM32' (45 sources, 137 headers) in 4.97 sec: 15,866 declarations; 79,074 references; 3 unresolved inclusions; 47 syntax errors; 171 unresolved names (0.18%)

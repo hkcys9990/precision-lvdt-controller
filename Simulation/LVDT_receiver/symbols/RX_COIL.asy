@@ -1,0 +1,104 @@
+Version 4
+SymbolType CELL
+LINE Normal -144 -64 -80 -64
+LINE Normal -80 -64 -80 -80
+LINE Normal -144 64 -80 64
+LINE Normal -80 64 -80 80
+LINE Normal 144 -96 80 -96
+LINE Normal 80 -96 80 -104
+LINE Normal 144 96 80 96
+LINE Normal 80 96 80 104
+LINE Normal 80 -24 112 -24
+LINE Normal 112 -24 112 24
+LINE Normal 112 0 144 0
+LINE Normal 80 24 112 24
+LINE Normal 0 176 0 136
+LINE Normal 0 136 -8 152
+LINE Normal 0 136 8 152
+LINE Normal -80 -80 -71 -77
+LINE Normal -71 -77 -67 -70
+LINE Normal -67 -70 -71 -63
+LINE Normal -71 -63 -80 -60
+LINE Normal -80 -60 -71 -57
+LINE Normal -71 -57 -67 -50
+LINE Normal -67 -50 -71 -43
+LINE Normal -71 -43 -80 -40
+LINE Normal -80 -40 -71 -37
+LINE Normal -71 -37 -67 -30
+LINE Normal -67 -30 -71 -23
+LINE Normal -71 -23 -80 -20
+LINE Normal -80 -20 -71 -17
+LINE Normal -71 -17 -67 -10
+LINE Normal -67 -10 -71 -3
+LINE Normal -71 -3 -80 0
+LINE Normal -80 0 -71 3
+LINE Normal -71 3 -67 10
+LINE Normal -67 10 -71 17
+LINE Normal -71 17 -80 20
+LINE Normal -80 20 -71 23
+LINE Normal -71 23 -67 30
+LINE Normal -67 30 -71 37
+LINE Normal -71 37 -80 40
+LINE Normal -80 40 -71 43
+LINE Normal -71 43 -67 50
+LINE Normal -67 50 -71 57
+LINE Normal -71 57 -80 60
+LINE Normal -80 60 -71 63
+LINE Normal -71 63 -67 70
+LINE Normal -67 70 -71 77
+LINE Normal -71 77 -80 80
+LINE Normal 80 -104 89 -101
+LINE Normal 89 -101 93 -94
+LINE Normal 93 -94 89 -87
+LINE Normal 89 -87 80 -84
+LINE Normal 80 -84 89 -81
+LINE Normal 89 -81 93 -74
+LINE Normal 93 -74 89 -67
+LINE Normal 89 -67 80 -64
+LINE Normal 80 -64 89 -61
+LINE Normal 89 -61 93 -54
+LINE Normal 93 -54 89 -47
+LINE Normal 89 -47 80 -44
+LINE Normal 80 -44 89 -41
+LINE Normal 89 -41 93 -34
+LINE Normal 93 -34 89 -27
+LINE Normal 89 -27 80 -24
+LINE Normal 80 24 89 27
+LINE Normal 89 27 93 34
+LINE Normal 93 34 89 41
+LINE Normal 89 41 80 44
+LINE Normal 80 44 89 47
+LINE Normal 89 47 93 54
+LINE Normal 93 54 89 61
+LINE Normal 89 61 80 64
+LINE Normal 80 64 89 67
+LINE Normal 89 67 93 74
+LINE Normal 93 74 89 81
+LINE Normal 89 81 80 84
+LINE Normal 80 84 89 87
+LINE Normal 89 87 93 94
+LINE Normal 93 94 89 101
+LINE Normal 89 101 80 104
+RECTANGLE Normal -8 -112 8 112
+WINDOW 0 0 -176 Center 2
+WINDOW 3 0 208 Center 2
+SYMATTR Prefix X
+SYMATTR Description LVDT receiver COIL symbol; model-order pins, not package pin numbers
+PIN -144 -64 NONE 0
+PINATTR PinName 1
+PINATTR SpiceOrder 1
+PIN -144 64 NONE 0
+PINATTR PinName 2
+PINATTR SpiceOrder 2
+PIN 144 -96 NONE 0
+PINATTR PinName 3
+PINATTR SpiceOrder 3
+PIN 144 0 NONE 0
+PINATTR PinName 4
+PINATTR SpiceOrder 4
+PIN 144 96 NONE 0
+PINATTR PinName 5
+PINATTR SpiceOrder 5
+PIN 0 176 NONE 0
+PINATTR PinName 6
+PINATTR SpiceOrder 6

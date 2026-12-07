@@ -1,0 +1,215 @@
+Note: can't find the initialization file spinit.
+
+Note: Compatibility modes selected: ps
+
+
+Circuit: * standalone ths4551 adc loading fixture, not the full lvdt chain.
+
+ASCII raw file "/workspace/scratch/55f55044e03f/lvdt_rx_work/runs/ADC_Driver_Load.raw"
+Reducing trtol to 1 for xspice 'A' devices
+Doing analysis at TEMP = 25.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+No. of Data Columns : 11  
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+vcm                                        1.5
+filt_out                                     0
+fda_ip                                0.968351
+fda_in                                0.968375
+fda_n                                  1.49984
+fda_p                                  1.49989
+xfda.mid                                  1.65
+xfda.clamp                             1.65015
+xfda.n1220320                             1.65
+xfda.n1220432                             1.65
+xfda.n781369                           1.65681
+xfda.n703229                              1.65
+xfda.n783783                           1.70797
+xfda.n706294                              1.65
+xfda.n798514                           1.67156
+xfda.n798524                           1.65018
+xfda.aolvocm                           1.98275
+xfda.n782670                           1.63695
+xfda.n709248                           1.64999
+xfda.n798870                           1.65018
+xfda.n1022352                          1.65018
+xfda.n798590                           1.66786
+xfda.n798598                           1.65018
+xfda.n406634                               3.3
+xfda.n317950                              1.65
+xfda.n406794                       1.65535e-06
+xfda.n1063588                          1.65015
+xfda.n757831                           1.65008
+xfda.inn                              0.968375
+xfda.aol_3                             1.65008
+xfda.inp                              0.968375
+xfda.n1116251                          3.19968
+xfda.n1117233                         0.090123
+xfda.esdn                             0.968375
+xfda.esdp                             0.968351
+xfda.vclp                              1.65008
+xfda.vimon                              2.1332
+xfda.vout_s                            1.65005
+xfda.n91498                            1.65008
+xfda.n112292                           1.65005
+xfda.n799654                           1.65005
+xfda.zo+                               1.49989
+xfda.n1220502                         -1.45955
+xfda.vee_clp                         0.0901258
+xfda.vcc_clp                           3.19967
+xfda.n1220118                          4.75955
+xfda.n79669                            1.65015
+xfda.n10570                           0.968385
+xfda.n10561                           0.968384
+xfda.vcc_b                                 3.3
+xfda.vee_b                          1.6537e-06
+xfda.n25816                           0.968375
+xfda.n11984                           0.968385
+xfda.n694641                           1.65008
+xfda.n798534                           1.65018
+xfda.n1242451                           1.5002
+xfda.vout_cm                           1.49987
+xfda.n1022298                          1.65018
+xfda.n798544                           1.65018
+xfda.n1022308                          1.65018
+xfda.aolzo+                            1.51263
+xfda.aolzo-                            1.48711
+xfda.n06458                           0.968351
+xfda.n1151745                         0.968375
+xfda.n1151603                              2.2
+xfda.n1151717                         0.968375
+xfda.n1151839                        -0.199998
+xfda.n28602                          -0.199998
+xfda.n30136                                2.2
+xfda.n30913                           0.968375
+xfda.n1116229                          3.19968
+xfda.n1174153                         0.968375
+xfda.n1174757                         0.968351
+xfda.n1117217                         0.090123
+xfda.n1220292                             1.65
+xfda.n1220418                             1.65
+xfda.aolnet                               1.65
+xfda.n110431                            2.1332
+xfda.n1252473                              1.5
+xfda.x_aol_1_ths4551.g1_int1       1.69578e-12
+xfda.x_aol_2.g1_int1               1.51083e-10
+xfda.x_clawn.g1_int1               9.01213e-05
+xfda.x_clawn.g1_int2                 -0.483198
+xfda.x_clawp.g1_int1               0.000100322
+xfda.x_clawp.g1_int2                  0.483198
+xfda.x_claw_amp.gvo+_int1                    0
+xfda.x_claw_amp.gvo-_int1                    0
+xfda.x_claw_src.g1_int1                      0
+xfda.x_iq_n.g1_int1                          0
+xfda.x_iq_p.g1_int1                0.000483198
+xfda.x_i_nn.7                         0.836142
+xfda.x_i_nn.8                         0.836142
+xfda.x_i_nn.3                                0
+xfda.x_i_nn.6                               -0
+xfda.x_i_nn.4                               -0
+xfda.x_i_nn.5                                0
+xfda.x_i_np.7                         0.836142
+xfda.x_i_np.8                         0.836142
+xfda.x_i_np.3                                0
+xfda.x_i_np.6                               -0
+xfda.x_i_np.4                               -0
+xfda.x_i_np.5                                0
+xfda.x_u1.7                           0.836142
+xfda.x_u1.8                           0.836142
+xfda.x_u1.3                                  0
+xfda.x_u1.6                                 -0
+xfda.x_u1.4                                 -0
+xfda.x_u1.5                                  0
+xfda.x_u2.7                           0.836142
+xfda.x_u2.8                           0.836142
+xfda.x_u2.3                                  0
+xfda.x_u2.6                                 -0
+xfda.x_u2.4                                 -0
+xfda.x_u2.5                                  0
+xfda.x_vcm_clamp.g1_int1             -0.681623
+xfda.x_vcm_clamp1.g1_int1            -0.681623
+xfda.n749288                          0.968384
+xfda.x_vos_drift.e1_int1             3.328e-05
+xfda.x_vos_vs_vcm.1                   0.968384
+xfda.x_vos_vs_vcm.e1_int1                    0
+xfda.x_vos_vs_vcm.e1_int2              2.33162
+adc_p                                  1.49989
+adc_n                                  1.49984
+track                                        0
+reset                                      3.3
+hold_p                                     1.5
+hold_n                                     1.5
+b.xfda.x_vos_vs_vcm.be1#branch    -2.33162e-12
+b.xfda.x_vos_drift.be1#branch       -3.328e-17
+b.xfda.x_vcm_clamp1.bg1#branch     6.81623e-13
+b.xfda.x_vcm_clamp.bg1#branch      6.81623e-13
+b.xfda.x_iq_p.bg1#branch          -4.83198e-16
+b.xfda.x_iq_n.bg1#branch                     0
+b.xfda.x_claw_src.bg1#branch                 0
+b.xfda.x_claw_amp.bgvo-#branch               0
+b.xfda.x_claw_amp.bgvo+#branch               0
+b.xfda.x_clawp.bg1#branch         -4.83198e-13
+b.xfda.x_clawn.bg1#branch          4.83198e-13
+b.xfda.x_aol_2.bg1#branch         -1.51083e-22
+b.xfda.x_aol_1_ths4551.bg1#branch    -1.69578e-24
+h.xfda.x_h3.h_h3#branch           -4.87464e-10
+v.xfda.x_h3.vh_h3#branch          -0.000483198
+l.xfda.l_l1#branch                 9.94879e-08
+e.xfda.x_vos_vs_vcm.e1#branch       -3.939e-12
+e.xfda.x_vos_drift.e1#branch      -5.87577e-12
+e.xfda.x_u2.e3#branch               3.0002e-12
+e.xfda.x_u2.e2#branch                        0
+e.xfda.x_u2.e1#branch                        0
+e.xfda.x_u1.e3#branch             -9.99993e-07
+e.xfda.x_u1.e2#branch                        0
+e.xfda.x_u1.e1#branch                        0
+e.xfda.x_i_np.e2#branch                      0
+e.xfda.x_i_np.e1#branch                      0
+e.xfda.x_i_nn.e2#branch                      0
+e.xfda.x_i_nn.e1#branch                      0
+e.xfda.e_e9#branch                -3.11431e-09
+e.xfda.e_e8#branch                 3.11101e-09
+e.xfda.e_e7#branch                -1.65005e-12
+e.xfda.e_e6#branch                -0.000485168
+e.xfda.e_e3#branch                -3.34888e-12
+e.xfda.e_e2#branch                -3.30016e-12
+vreset#branch                         -3.3e-12
+vtrack#branch                                0
+v.xfda.x_w2.vw_w2#branch           2.39374e-10
+v.xfda.x_w1.vw_w1#branch          -2.41311e-10
+v.xfda.x_vos_vs_vcm.v1#branch     -4.90738e-12
+v.xfda.v_vcm_min1#branch            1.8502e-09
+v.xfda.v_vcm_min#branch             1.8502e-09
+v.xfda.v_vcm_max1#branch            -5.522e-10
+v.xfda.v_vcm_max#branch             -5.522e-10
+v.xfda.v_cmvos#branch              -1.5002e-12
+vfilt#branch                       0.000484175
+vref15#branch                      9.99992e-07
+v33#branch                          -0.0018592
+a.xfda.x_vos_vs_vcm.ae1#branch_1_0               0
+a.xfda.x_clawp.ag1#branch_1_0     -1.00322e-16
+a.xfda.x_clawn.ag1#branch_1_0     -9.01213e-17
+
+
+No. of Data Rows : 40049
+
+Total analysis time (seconds) = 12.765
+
+Total elapsed time (seconds) = 13.154 
+
+Total DRAM available = 9990.516 MB.
+DRAM currently available = 9531.758 MB.
+Maximum ngspice program size =   21.969 MB.
+Current ngspice program size =   10.410 MB.
+
+Shared ngspice pages =    7.871 MB.
+Text (code) pages =    6.156 MB.
+Stack = 0 bytes.
+Library pages =    2.727 MB.
+

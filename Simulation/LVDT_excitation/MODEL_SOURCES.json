@@ -1,0 +1,33 @@
+{
+  "OPAx192.LIB": {
+    "source": "https://www.ti.com/lit/zip/sbom862",
+    "part": "OPA192 / OPAx192",
+    "revision": "TI model Final 1.7, 26AUG2022, SBOM862F",
+    "changes": "None; byte-identical extracted file.",
+    "sha256": "1c438e45e978ffaf5aa13c7e2bb18ad5da70259775522ec41f47633a5db99033"
+  },
+  "BCX56-16.lib": {
+    "source": "https://assets.nexperia.com/documents/spice-model/BCX56-16.txt",
+    "part": "BCX56-16",
+    "changes": "None; byte-identical download, renamed .lib. Internal subcircuit is BCP56_16 as published.",
+    "sha256": "f44a29959a6a6f1d7e2ff3265aeed52df95b1fdbcb852695c9ad633ce5ad8396"
+  },
+  "BCX53-16.lib": {
+    "source": "https://assets.nexperia.com/documents/spice-model/BCX53-16.txt",
+    "part": "BCX53-16",
+    "changes": "None; byte-identical download, renamed .lib.",
+    "sha256": "b02002d86406bac24ba3f2ec3109030b3e86669a54b0d49c06e5e3c0cfb85d90"
+  },
+  "SS14.lib": {
+    "source": "https://www.vishay.com/docs/89656/ss14.txt",
+    "part": "SS14",
+    "changes": "None; byte-identical download, renamed .lib.",
+    "sha256": "3288afb62761edfc9e9095127e92e5f9d0e52cd79c1ec948db82bec9ed1f8ae2"
+  },
+  "BC847C.lib": {
+    "source": "https://assets.nexperia.com/documents/spice-model/BC847C.txt",
+    "part": "BC847C",
+    "changes": "Numerical parameters and topology transcribed; nodes renamed C/B/E/CI, comments condensed, no parameter changes.",
+    "sha256": "32322ce451c76154fc314cd7a2e54b1f591865a31d695fb82ee94a60e7340f4c"
+  }
+}
