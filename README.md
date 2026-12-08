@@ -478,6 +478,7 @@ SNR here is a noise-only equivalent metric referenced to a hypothetical full-sca
 - LTspice model with a quantised DAC staircase source, reconstruction filter and Class AB amplifier.
 - Closed-loop AC analysis has been run in LTspice, with approximately 17.8 dB passband gain and an overall excitation bandwidth of approximately 50 kHz observed from the plot.
 - Transient, THD, load-current and load-sensitivity tests are included or planned for further characterisation.
+<img width="2552" height="1207" alt="image" src="https://github.com/user-attachments/assets/79cf6e1c-847e-414a-bbf3-715c92cfe53a" />
 
 ### Receiver
 
@@ -486,6 +487,7 @@ SNR here is a noise-only equivalent metric referenced to a hypothetical full-sca
 - Position-dependent three-winding LVDT equivalent model.
 - Static and moving-core transient studies.
 - Initial gain/phase, ADC sampling-load and offline synchronous-demodulation studies.
+<img width="2551" height="1202" alt="image" src="https://github.com/user-attachments/assets/693044d4-5c91-4152-b34e-00c6ffc27461" />
 
 **Revision note:** The available excitation simulation uses a 640 kS/s DAC stimulus; the current design target is 1 MS/s. Historical receiver simulations use a THS4551-based circuit and different component values from the current THS4521 hardware revision. Those results demonstrate the modelling approach, not the final hardware performance. The LVDT model uses assumed sensor parameters rather than a characterised physical sensor.
 
