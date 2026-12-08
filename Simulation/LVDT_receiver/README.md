@@ -2,7 +2,7 @@
 
 > **Revision note:** This document describes the historical THS4551-based receiver simulation, not the latest THS4521-based hardware schematic. Component values, sampling rates and simulation results below apply to this historical model only.
 
-## Schematic layout revision (2026-12-07)
+## Schematic layout revision 
 
 Open `Receiver_Moving_Core.asc` or `Receiver_Static.asc` in LTspice and click Run. Keep `models/` and `symbols/` beside the schematics. No scripts or extra configuration are required for the default transient run.
 
