@@ -2,7 +2,7 @@
 
 Independent mixed-signal electronics project for linear displacement measurement and real-time control. The design combines a programmable sinusoidal excitation driver, a precision analogue receiver, differential ADC acquisition and digital synchronous demodulation on an STM32G474 microcontroller.
 
-**Development status:** Schematic, initial PCB layout and circuit simulations are available. A preliminary noise budget has been developed. Embedded firmware is in development; custom PCB bring-up and hardware characterisation are pending.
+**Development status:** Schematic, initial PCB layout and circuit simulations are available. A preliminary noise budget and Python DSP behavioural simulation have been developed. Embedded firmware is in development; custom PCB bring-up and hardware characterisation are pending.
 
 **Performance objective:** ≥12-bit noise-limited electrical resolution with a 1 kHz measurement bandwidth. The preliminary receiver model predicts approximately 12.9 noise-equivalent bits under the stated assumptions; full-system performance has not yet been verified.
 
@@ -184,21 +184,42 @@ The target DAC and ADC rates provide 100 DAC points and 25 delivered ADC samples
 For the cosine-reference convention, with $\theta_n=2\pi n/N$ and $N=25$:
 
 $$
-I=\frac{2}{N}\sum_{n=0}^{N-1}v[n]\cos\theta_n,
-\qquad Q=-\frac{2}{N}\sum_{n=0}^{N-1}v[n]\sin\theta_n
+I=\frac{2}{N}\sum_{n=0}^{N-1}v[n]\cos\theta_n
 $$
 
-For $v[n]=A\cos(\theta_n+\phi)$, the complex amplitude $z=I+jQ$ gives:
-
 $$
-A=\sqrt{I^2+Q^2},\qquad \phi=\operatorname{atan2}(Q,I)
+Q=-\frac{2}{N}\sum_{n=0}^{N-1}v[n]\sin\theta_n
 $$
 
-A coherent projection rejects ideal DC offsets and orthogonal harmonics over the carrier period. Magnitude alone loses direction; a calibrated signed projection preserves polarity. The phase convention must be consistent with the actual firmware.
+For $v[n]=A\cos(\theta_n+\phi)$, the coherent projection gives $I=A\cos\phi$ and $Q=A\sin\phi$. The carrier magnitude is:
+
+$$
+A_{mag}=\sqrt{I^2+Q^2}
+$$
+
+The phase can be calculated with `atan2(Q, I)`. A coherent projection rejects ideal DC offsets and orthogonal harmonics over a complete carrier cycle.
+
+### Signed displacement and phase calibration
+
+A differential LVDT secondary reverses its carrier polarity by 180° when the core passes through electrical null. Magnitude alone cannot distinguish the two directions. Instead, the measured I/Q vector is projected onto a calibrated positive-displacement reference direction:
+
+$$
+A_{signed}=I\cos\phi_{cal}+Q\sin\phi_{cal}
+$$
+
+| Core position | Relative phase (after calibration) | Signed projection |
+|---|---|---|
+| Positive | 0° | Positive |
+| Electrical null | Undefined for an ideal zero-amplitude signal | Approximately zero |
+| Negative | 180° | Negative |
+
+For example, a +1 V signed amplitude with a 30° phase shift produces I = +0.866 V and Q = +0.500 V; a −1 V signed amplitude produces I = −0.866 V and Q = −0.500 V. Both magnitudes are 1 V, but the calibrated projection recovers +1 V and −1 V respectively.
+
+In firmware, the reference coefficients can be calculated once at a known positive displacement, eliminating the need to evaluate `atan2()` for each sample block. The positive direction depends on wiring and calibration; residual null offsets and quadrature components require separate characterisation.
 
 ### Ratiometric measurement
 
-Two alternative measurement configurations are being evaluated:
+Two alternative measurement configurations are being evaluated (two acquisition channels, not three simultaneous winding measurements).
 
 **A. Separate secondary amplitudes**
 
@@ -206,19 +227,33 @@ $$
 r_A=\frac{A_1-A_2}{A_1+A_2}
 $$
 
+Here $A_1$ and $A_2$ are non-negative magnitudes obtained from each winding. If the secondary amplitudes are matched at null, the numerator is positive when A1 exceeds A2 and negative when A2 exceeds A1. In the ideal symmetric linear model, the common excitation amplitude cancels. Offset and scale calibration convert the ratio into a normalised position.
+
 **B. Differential secondary and measured primary reference**
 
-$$
-r_B=\Re\left\{\frac{z_sz_p^*}{|z_p|^2}e^{-j\Delta\phi_{cal}}\right\}
-$$
-
-Without phase correction, Method B reduces to the signed normalised dot product:
+Let $I_s,Q_s$ represent the secondary phasor and $I_p,Q_p$ the primary reference phasor. Form the real and quadrature products:
 
 $$
-r_B=\frac{I_sI_p+Q_sQ_p}{I_p^2+Q_p^2}
+D=I_s I_p+Q_s Q_p
 $$
 
-Both methods can reject common excitation amplitude variations in the ideal case. They require channel gain/phase calibration, denominator validity checks and evaluation of reference noise. These are candidate algorithms, not a claim of completed firmware.
+$$
+C=Q_s I_p-I_s Q_p
+$$
+
+$$
+P=I_p^2+Q_p^2
+$$
+
+The signed phase-corrected ratio is:
+
+$$
+r_B=\frac{D\cos\Delta\phi_{cal}+C\sin\Delta\phi_{cal}}{P}
+$$
+
+Here the fixed relative phase calibration is obtained at a known positive displacement, using `atan2(C, D)`. The formula is the real projection of the complex secondary/primary ratio onto the calibrated direction. If the relative phase is zero, it reduces to D/P, the normalised dot product. Normalisation cancels ideal common excitation amplitude variation while preserving displacement sign.
+
+For either method, apply calibrated offset and scale, e.g. $\hat{x}=(r-r_0)/k_{cal}$, where the sign of the scale defines the positive direction. Reject a near-zero denominator and saturated or missing samples. Reference-channel noise adds to the measurement; phase and gain drift can limit cancellation. These are candidate firmware algorithms; the Python behavioural model below evaluates their idealised operation.
 
 ### Digital filtering
 
@@ -236,6 +271,33 @@ $$
 | 5 | 0.90 kHz | 3.78 dB | 200 µs | 1.00 kHz |
 
 Three or four taps are initial candidates. Four taps are used for the preliminary noise budget. The coherent window contributes roughly another 50 µs of sample-centred delay; conversion, analogue filtering, processing and output transport add further latency. The full 1 kHz bandwidth target requires end-to-end verification.
+
+### Python digital demodulation simulation
+
+A reproducible [Python model](Simulation/Digital_Demodulation/demodulation.py) evaluates the two candidate algorithms using a 10 kHz carrier, uniformly spaced 2 MS/s raw samples, 8-sample averaging, 25-point I/Q projection and optional moving-average filtering. An illustrative 35° channel phase mismatch and ±15% excitation amplitude variation are applied. The secondary full-scale ADC amplitude is 0.498 V peak; the primary reference is assumed to be 1 V peak at the ADC.
+
+![Signed position recovery and excitation variation](Simulation/Digital_Demodulation/results/signed_demodulation.png)
+
+Both ratiometric estimators recover positive and negative displacement in the symmetric sensor model. Magnitude-only detection loses sign; fixed-phase signed detection without normalisation follows excitation amplitude variation.
+
+![ADC random-noise processing gain](Simulation/Digital_Demodulation/results/noise_processing_gain.png)
+
+The simulated single-channel ADC random-noise model agrees with the analytical processing gain: 38.38 µV RMS after 4-tap filtering versus 37.7 µV predicted. Including independent noise on the primary reference channel gives 38.05 µV at null and 43.09 µV at positive full scale, referred to the secondary ADC amplitude scale. These values depend on the assumed reference amplitude and noise model.
+
+![DSP-only modulation frequency response](Simulation/Digital_Demodulation/results/dsp_bandwidth.png)
+
+| Moving average | Simulated DSP-only −3 dB bandwidth | Gain at 1 kHz |
+|---:|---:|---:|
+| 2 taps | 2.22 kHz | −0.58 dB |
+| 3 taps | 1.48 kHz | −1.32 dB |
+| 4 taps | 1.11 kHz | −2.42 dB |
+| 5 taps | 0.89 kHz | −3.92 dB |
+
+Unlike the moving-average-only calculation, this sweep also includes the coherent sampling window and oversampling. Four taps meet the bandwidth target in the DSP model, with limited margin; three taps offer more bandwidth headroom. The analogue response and hardware latency are not included.
+
+[Simulation instructions and assumptions](Simulation/Digital_Demodulation/README.md) · [Numerical results](Simulation/Digital_Demodulation/results/summary.txt)
+
+**Scope:** This is a behavioural simulation, not a measurement or an MCU timing validation. It assumes ideal carrier coherence and linear sensor behaviour, exact averaging, and independent Gaussian ADC noise representing the datasheet-derived total conversion noise. It does not simulate the analogue circuit, ADC INL, quantisation separately, aliasing, or fixed-point arithmetic.
 
 ## 8. Preliminary receiver noise budget
 
@@ -298,11 +360,11 @@ $$
 $$
 
 $$
-SNR_{eq}=20\log_{10}\left(\frac{FS_m}{2\sqrt{2}\,\sigma_{model}}\right)\approx79.4\ \mathrm{dB}
+SNR_{eq}=20\log_{10}(\frac{FS_m}{2\sqrt{2}\,\sigma_{model}})\approx79.4\ \mathrm{dB}
 $$
 
 $$
-N_{noise}=\log_2\left(\frac{FS_m}{\sqrt{12}\,\sigma_{model}}\right)\approx12.9\ \mathrm{bits}
+N_{noise}=\log_2(\frac{FS_m}{\sqrt{12}\,\sigma_{model}})\approx12.9\ \mathrm{bits}
 $$
 
 | Metric | Requirement | Partial analytical prediction |
@@ -311,7 +373,7 @@ $$
 | Noise relative to electrical FS | ≤70.48 ppm | ~37.8 ppm |
 | Equivalent sine SNR | ≥74 dB | ~79.4 dB |
 | Noise-limited resolution | ≥12 bits | ~12.9 bits |
-| End-to-end measurement bandwidth | ≥1 kHz | Pending verification |
+| End-to-end measurement bandwidth | ≥1 kHz | DSP-only ~1.11 kHz; full chain pending |
 
 The remaining allowance for additional independent RMS noise is $\sqrt{70.2^2-37.7^2}\approx59.2$ µV. This is an available budget, not an estimate of the missing contributions.
 
@@ -359,9 +421,9 @@ SNR here is a noise-only equivalent metric referenced to a hypothetical full-sca
 | Excitation gain, amplitude and distortion | LTspice AC/transient/FFT; resistive and reactive loads | Initial AC result available |
 | Receiver gain, phase and noise density | Current-revision AC and differential-output `.noise` simulation | First-order calculations; model alignment pending |
 | ADC timing, settling and noise | Capture raw and oversampled ADC data; compare RMS noise and FFT | Pending |
-| Measurement bandwidth and latency | Sweep amplitude modulation on the carrier; compare demodulated amplitude and phase | Pending |
-| Noise-limited resolution | Fixed input at null, mid-range and full scale; calculate RMS output noise with final filtering | Pending |
-| Ratiometric performance, drift and distortion | Excitation variation, temperature and calibrated modulation tests | Pending |
+| Measurement bandwidth and latency | Sweep amplitude modulation on the carrier; compare demodulated amplitude and phase | Python DSP-only sweep complete; full chain pending |
+| Noise-limited resolution | Fixed input at null, mid-range and full scale; calculate RMS output noise with final filtering | ADC white-noise model simulated; hardware pending |
+| Ratiometric performance, drift and distortion | Excitation variation, temperature and calibrated modulation tests | Idealised signed/ratiometric simulation complete; drift and hardware pending |
 
 ## 11. Development roadmap
 
@@ -371,6 +433,7 @@ SNR here is a noise-only equivalent metric referenced to a hypothetical full-sca
 | Excitation AC simulation | Run; detailed characterisation ongoing |
 | Receiver modelling | Initial studies available; revision alignment pending |
 | Embedded firmware | In development |
+| Digital demodulation model | Python sign, noise and bandwidth tests completed |
 | Noise budget and error analysis | Preliminary receiver model available; remaining sources and validation pending |
 | ADC settling and timing validation | Pending for current revision |
 | Load stability, drift and tolerance studies | Pending |
@@ -383,7 +446,7 @@ The final validation will compare analytical predictions, circuit simulations an
 | Directory | Contents |
 |---|---|
 | `Hardware/` | Altium schematic, PCB and hardware design outputs |
-| `Simulation/` | LTspice excitation and receiver models |
+| `Simulation/` | LTspice excitation and receiver models; Python DSP simulation |
 | `Firmware/` | STM32G4 embedded firmware, work in progress |
 | `Documentation/` | Design reports and validation notes, as developed |
 
