@@ -6,6 +6,12 @@ Independent mixed-signal electronics project for linear displacement measurement
 
 **Performance objective:** ≥12-bit noise-limited electrical resolution with a 1 kHz measurement bandwidth. The preliminary receiver model predicts approximately 12.9 noise-equivalent bits under the stated assumptions; full-system performance has not yet been verified.
 
+**Project files**
+
+- **Hardware:** [Full schematic (PDF)](Documents/LVDT.pdf) · [Altium project](Hardware/LVDT.PrjPCB) · [Hardware source files](Hardware/)
+- **PCB layout:** [Layer 1](Documents/Layout_L1.png) · [Layer 2](Documents/Layout_L2.png) · [Layer 3](Documents/Layout_L3.png) · [Layer 4](Documents/Layout_L4.png) · [3D view 1](Documents/PCB_3D1.png) · [3D view 2](Documents/PCB_3D2.png)
+- **Simulation:** [Excitation LTspice](Simulation/LVDT_excitation/) · [Receiver LTspice](Simulation/LVDT_receiver/) · [Python DSP simulation](Simulation/Digital_Demodulation/)
+
 ## 1. Design objectives
 
 - Generate a low-distortion 10 kHz excitation for an LVDT primary winding.
@@ -81,6 +87,8 @@ Here $A_p$ is the primary excitation amplitude, $K$ is sensor sensitivity, $x(t)
 
 ## 4. Excitation driver
 
+[Altium schematic](Hardware/Excitation.SchDoc) · [LTspice schematic (.asc)](Simulation/LVDT_excitation/LVDT_ClassAB.asc) · [Simulation files](Simulation/LVDT_excitation/)
+
 ### DAC reconstruction
 
 - Programmable 10 kHz sinusoidal waveform; target DAC update rate of 1 MS/s.
@@ -110,6 +118,8 @@ Design trade-offs include quiescent current versus crossover distortion, inducti
 <img width="2555" height="1212" alt="image" src="https://github.com/user-attachments/assets/9d34ba14-2ae0-44dd-b8a3-03db4c5becc9" />
 
 ## 5. Analogue receiver
+
+[Altium schematic](Hardware/Receiver.SchDoc) · [LTspice moving-core model (.asc)](Simulation/LVDT_receiver/Receiver_Moving_Core.asc) · [Simulation files](Simulation/LVDT_receiver/)
 
 | Stage | Current hardware design |
 |---|---|
@@ -391,6 +401,16 @@ SNR here is a noise-only equivalent metric referenced to a hypothetical full-sca
 
 ## 9. PCB design
 
+[Full schematic (PDF)](Documents/LVDT.pdf) · [PCB layout (Altium source)](Hardware/LVDT.PcbDoc) · [Altium project](Hardware/LVDT.PrjPCB)
+
+| PCB documentation | View |
+|---|---|
+| Copper layer 1 | [Layout_L1.png](Documents/Layout_L1.png) |
+| Copper layer 2 | [Layout_L2.png](Documents/Layout_L2.png) |
+| Copper layer 3 | [Layout_L3.png](Documents/Layout_L3.png) |
+| Copper layer 4 | [Layout_L4.png](Documents/Layout_L4.png) |
+| 3D board views | [View 1](Documents/PCB_3D1.png) · [View 2](Documents/PCB_3D2.png) |
+
 - Four-layer PCB designed in Altium Designer.
 - Physical separation of excitation, receiver, power conversion and digital circuitry is a layout objective.
 - Ground reference continuity, switching-current loops, differential ADC routing and local decoupling are key review items.
@@ -402,11 +422,15 @@ SNR here is a noise-only equivalent metric referenced to a hypothetical full-sca
 
 ### Excitation
 
+[LTspice model (.asc)](Simulation/LVDT_excitation/LVDT_ClassAB.asc) · [Simulation folder](Simulation/LVDT_excitation/)
+
 - LTspice model with a quantised DAC staircase source, reconstruction filter and Class AB amplifier.
 - Closed-loop AC analysis has been run in LTspice, with approximately 17.8 dB passband gain and an overall excitation bandwidth of approximately 50 kHz observed from the plot.
 - Transient, THD, load-current and load-sensitivity tests are included or planned for further characterisation.
 
 ### Receiver
+
+[Moving-core model (.asc)](Simulation/LVDT_receiver/Receiver_Moving_Core.asc) · [Static model (.asc)](Simulation/LVDT_receiver/Receiver_Static.asc) · [Simulation folder](Simulation/LVDT_receiver/)
 
 - Position-dependent three-winding LVDT equivalent model.
 - Static and moving-core transient studies.
@@ -445,10 +469,10 @@ The final validation will compare analytical predictions, circuit simulations an
 
 | Directory | Contents |
 |---|---|
-| `Hardware/` | Altium schematic, PCB and hardware design outputs |
-| `Simulation/` | LTspice excitation and receiver models; Python DSP simulation |
-| `Firmware/` | STM32G4 embedded firmware, work in progress |
-| `Documentation/` | Design reports and validation notes, as developed |
+| [Hardware/](Hardware/) | Altium schematic, PCB and hardware design outputs |
+| [Simulation/](Simulation/) | [Excitation LTspice](Simulation/LVDT_excitation/), [Receiver LTspice](Simulation/LVDT_receiver/) and [Python DSP](Simulation/Digital_Demodulation/) |
+| [Firmware/](Firmware/) | STM32G4 embedded firmware, work in progress |
+| [Documents/](Documents/) | [Full schematic PDF](Documents/LVDT.pdf), four copper-layer images and two PCB 3D views |
 
 ## 13. Technical references
 
