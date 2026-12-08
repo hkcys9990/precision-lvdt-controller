@@ -175,19 +175,70 @@ Worst-case regulator headroom, ripple, PSRR, capacitor derating and thermal diss
 
 ## 7. Firmware and digital signal processing
 
-The planned firmware architecture uses STM32CubeIDE and low-layer peripheral drivers:
+[Firmware source](Firmware/) · [Python DSP reference model](Simulation/Digital_Demodulation/)
 
-- Timer-triggered DAC generation and ADC acquisition.
-- DMA-based transfers with block processing.
-- Two differential ADC acquisition paths for secondary/reference measurements, depending on configuration.
-- Hardware oversampling and synchronous sine/cosine projection.
-- Phase calibration and signed displacement extraction.
-- Evaluation of secondary difference and excitation-normalised measurement methods.
-- Digital filtering with explicit consideration of noise bandwidth and group delay.
+**Status: Work in progress.** The embedded platform and peripheral architecture are defined; the acquisition drivers and DSP integration are still under development. The Python model validates the intended algorithms, not the execution timing or performance of the MCU firmware.
 
-Communication interfaces and temperature compensation are further development items.
+### 7.1 MCU platform and peripheral architecture
 
-### Coherent sampling and I/Q demodulation
+- **MCU:** STM32G474, Arm Cortex-M4F, target system clock of 170 MHz, with hardware floating-point support.
+- **Development:** Embedded C, STM32CubeMX / STM32CubeIDE and STM32 LL (Low-Layer) peripheral drivers.
+- **Timing:** Hardware timer triggers and DMA are used to minimise CPU involvement in waveform generation and sampling and maintain a deterministic carrier-to-sampling phase relationship.
+
+| Peripheral | Intended configuration and function |
+|---|---|
+| TIM2 | 1 MHz update/TRGO triggers DAC waveform generation |
+| TIM4 | Clocked by TIM2 TRGO; divides by 4 to trigger ADC acquisition at 250 kHz |
+| TIM1 | Timer-paced DMA for ABZ quadrature output (planned) |
+| TIM3 | Input capture for external SYNC_IN (planned integration) |
+| DAC | 12-bit, circular DMA transfers from a 100-point sine LUT; 10 kHz excitation |
+| ADC1 / ADC2 | Two synchronised differential acquisition paths, 250 kS/s per ADC, 8× hardware oversampling |
+| ADC3 | Temperature monitoring via a separate DMA buffer, read in the main loop |
+| DMA / NVIC | Circular ADC buffers, half-transfer and transfer-complete interrupts for block processing |
+| CAN FD / SPI / UART / USB | Industrial communication and data interfaces; drivers and protocol integration pending |
+
+```text
+TIM2 (1 MHz TRGO) ──► DAC + circular DMA ──► 10 kHz excitation
+        │
+        └──► TIM4 (divide by 4, 250 kHz TRGO)
+                     │
+                     ├──► ADC1 + DMA ──► buffer A [50 samples]
+                     └──► ADC2 + DMA ──► buffer B [50 samples]
+                                              │
+                                    DMA HT / TC interrupt
+                                              │
+                                    Process aligned 25-sample blocks
+                                              │
+                                    I/Q → Calibration → Signed ratio
+                                              │
+                                    Moving average → Position output
+                                                       (10 kS/s target)
+
+ADC3 + DMA ──► Temperature buffer ──► Main loop
+TIM3 input capture ──► External synchronisation (planned)
+TIM1 + DMA ──► ABZ output (planned)
+```
+
+### 7.2 DMA, ISR and firmware structure
+
+The intended acquisition scheme uses a 50-sample circular DMA buffer for each measurement ADC, divided into two 25-sample halves. Each half holds one complete carrier cycle. Half-transfer (HT) and transfer-complete (TC) events identify which half is ready, giving one processing opportunity every 100 µs.
+
+A single measurement DMA interrupt is intended to dispatch processing after confirming that the corresponding block of both ADC channels is complete. Processing must not read the half currently being written by DMA. DMA errors, channel alignment and buffer overruns remain verification items.
+
+| Module | Responsibility |
+|---|---|
+| `timer.c` | Timer initialisation, trigger routing and acquisition timing |
+| `analogue.c` | ADC/DAC control, DMA buffers, HT/TC handling and block dispatch |
+| `stm32g4xx_it.c` | Interrupt entry points; delegates measurement DMA events to the analogue layer |
+| `lvdt.c` | Coherent I/Q projection, phase and gain calibration, signed/ratiometric estimation and digital filtering |
+| `main.c` | System initialisation, background temperature monitoring and application-level tasks |
+| Communication / ABZ modules | Output interfaces and protocol handling; further development |
+
+The DMA handler selects the completed buffer half and passes the two aligned sample blocks to the DSP layer. The planned DSP uses precomputed sine/cosine coefficients and a configurable moving average to balance noise, bandwidth and latency. Peripheral handling is separated from measurement algorithms so that DSP can also be tested independently against the Python model.
+
+**Timing target:** one position update per 100 µs carrier cycle (10 kS/s). ADC conversion throughput, worst-case ISR/DSP execution time, synchronisation, numerical precision and real-time deadline margin must be verified on the MCU before the firmware can be considered complete.
+
+### 7.3 Coherent sampling and I/Q demodulation
 
 The target DAC and ADC rates provide 100 DAC points and 25 delivered ADC samples per carrier cycle. Each 25-sample block corresponds to one 100 µs carrier period. The eight raw ADC conversions must fit within each 4 µs trigger interval; timing and accumulator precision remain to be verified.
 
@@ -209,7 +260,7 @@ $$
 
 The phase can be calculated with `atan2(Q, I)`. A coherent projection rejects ideal DC offsets and orthogonal harmonics over a complete carrier cycle.
 
-### Signed displacement and phase calibration
+### 7.4 Signed displacement and phase calibration
 
 A differential LVDT secondary reverses its carrier polarity by 180° when the core passes through electrical null. Magnitude alone cannot distinguish the two directions. Instead, the measured I/Q vector is projected onto a calibrated positive-displacement reference direction:
 
@@ -227,7 +278,7 @@ For example, a +1 V signed amplitude with a 30° phase shift produces I = +0.866
 
 In firmware, the reference coefficients can be calculated once at a known positive displacement, eliminating the need to evaluate `atan2()` for each sample block. The positive direction depends on wiring and calibration; residual null offsets and quadrature components require separate characterisation.
 
-### Ratiometric measurement
+### 7.5 Ratiometric measurement
 
 Two alternative measurement configurations are being evaluated (two acquisition channels, not three simultaneous winding measurements).
 
@@ -265,7 +316,7 @@ Here the fixed relative phase calibration is obtained at a known positive displa
 
 For either method, apply calibrated offset and scale, e.g. $\hat{x}=(r-r_0)/k_{cal}$, where the sign of the scale defines the positive direction. Reject a near-zero denominator and saturated or missing samples. Reference-channel noise adds to the measurement; phase and gain drift can limit cancellation. These are candidate firmware algorithms; the Python behavioural model below evaluates their idealised operation.
 
-### Digital filtering
+### 7.6 Digital filtering
 
 For an $M$-tap moving average operating at $f_u=10$ kS/s:
 
@@ -282,7 +333,7 @@ $$
 
 Three or four taps are initial candidates. Four taps are used for the preliminary noise budget. The coherent window contributes roughly another 50 µs of sample-centred delay; conversion, analogue filtering, processing and output transport add further latency. The full 1 kHz bandwidth target requires end-to-end verification.
 
-### Python digital demodulation simulation
+### 7.7 Python digital demodulation simulation
 
 A reproducible [Python model](Simulation/Digital_Demodulation/demodulation.py) evaluates the two candidate algorithms using a 10 kHz carrier, uniformly spaced 2 MS/s raw samples, 8-sample averaging, 25-point I/Q projection and optional moving-average filtering. An illustrative 35° channel phase mismatch and ±15% excitation amplitude variation are applied. The secondary full-scale ADC amplitude is 0.498 V peak; the primary reference is assumed to be 1 V peak at the ADC.
 
