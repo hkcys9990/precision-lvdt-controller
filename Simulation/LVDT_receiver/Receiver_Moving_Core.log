@@ -1,6 +1,6 @@
 LTspice 24.1.10 for Windows
-Circuit: C:\Users\kwong\Downloads\LVDT_receiver_relayout\LVDT_receiver\Receiver_Moving_Core.net
-Start Time: Mon Dec  7 22:37:49 2026
+Circuit: D:\PCB_Projects\LVDT_Git\precision-lvdt-controller\Simulation\LVDT_receiver\Receiver_Moving_Core.net
+Start Time: Tue Dec  8 00:00:07 2026
 Options: plotwinsize=0 numdgt=15 reltol=1e-5 abstol=1e-10 vntol=1e-7
 solver = Normal
 Maximum thread count: 8
@@ -11,12 +11,12 @@ abstol = 1e-10
 reltol = 1e-05
 volttol = 1e-07
 Direct Newton iteration for .op point succeeded.
-Total elapsed time: 15.953 seconds.
+Total elapsed time: 18.339 seconds.
 
 Files loaded:
-C:\Users\kwong\Downloads\LVDT_receiver_relayout\LVDT_receiver\Receiver_Moving_Core.net
-C:\Users\kwong\Downloads\LVDT_receiver_relayout\LVDT_receiver\models\Moving_LVDT.lib
-C:\Users\kwong\Downloads\LVDT_receiver_relayout\LVDT_receiver\models\INA821.LIB
-C:\Users\kwong\Downloads\LVDT_receiver_relayout\LVDT_receiver\models\OPAx192.LIB
-C:\Users\kwong\Downloads\LVDT_receiver_relayout\LVDT_receiver\models\THS4551.lib
+D:\PCB_Projects\LVDT_Git\precision-lvdt-controller\Simulation\LVDT_receiver\Receiver_Moving_Core.net
+D:\PCB_Projects\LVDT_Git\precision-lvdt-controller\Simulation\LVDT_receiver\models\Moving_LVDT.lib
+D:\PCB_Projects\LVDT_Git\precision-lvdt-controller\Simulation\LVDT_receiver\models\INA821.LIB
+D:\PCB_Projects\LVDT_Git\precision-lvdt-controller\Simulation\LVDT_receiver\models\OPAx192.LIB
+D:\PCB_Projects\LVDT_Git\precision-lvdt-controller\Simulation\LVDT_receiver\models\THS4551.lib
 
