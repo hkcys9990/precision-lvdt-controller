@@ -68,6 +68,7 @@ The architecture separates high-voltage excitation, bipolar analogue signal cond
 - Nominal load current at 20 Vpp into 200 Ω: 50 mA peak.
 
 Design trade-offs include quiescent current versus crossover distortion, inductive-load stability, thermal behaviour and output swing.
+<img width="2555" height="1212" alt="image" src="https://github.com/user-attachments/assets/9d34ba14-2ae0-44dd-b8a3-03db4c5becc9" />
 
 ## 5. Analogue receiver
 
@@ -85,6 +86,7 @@ Design trade-offs include quiescent current versus crossover distortion, inducti
 The ADC RC network has an ideal differential-mode pole of approximately 3.23 MHz, ignoring amplifier output impedance and ADC loading. It provides a local charge reservoir and isolation from sampling transients; acquisition settling remains to be verified.
 
 The analogue filter preserves the carrier and displacement sidebands around 10 kHz. Its cutoff is not the final displacement measurement bandwidth, which is determined by demodulation and digital filtering.
+<img width="2550" height="1207" alt="image" src="https://github.com/user-attachments/assets/b8836d8c-5257-478f-9aa2-a3bda9ee4744" />
 
 ## 6. Analogue power architecture
 
@@ -116,6 +118,8 @@ Communication interfaces and temperature compensation are further development it
 - Physical separation of excitation, receiver, power conversion and digital circuitry is a layout objective.
 - Ground reference continuity, switching-current loops, differential ADC routing and local decoupling are key review items.
 - Hardware documentation includes schematics, copper-layer views and 3D board views where available.
+<img width="1212" height="1007" alt="image" src="https://github.com/user-attachments/assets/cb2aaa24-d18b-4c4d-b7b3-d47c6d13a03b" />
+<img width="1782" height="1265" alt="image" src="https://github.com/user-attachments/assets/50fd336d-c71c-4b26-9c02-813b45a56d52" />
 
 ## 9. Simulation and validation
 
