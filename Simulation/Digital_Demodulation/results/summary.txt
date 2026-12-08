@@ -1,0 +1,14 @@
+LVDT DSP simulation (not measured hardware)
+Raw ADC noise: 753.30 uV RMS
+8x average: 267.14 uV RMS
+25-point signed projection: 76.65 uV RMS
+4-tap MA: 38.38 uV RMS
+Primary ratio at x=0: 38.05 uV RMS (secondary ADC-equivalent)
+Primary ratio at x=0.5: 39.02 uV RMS (secondary ADC-equivalent)
+Primary ratio at x=1: 43.09 uV RMS (secondary ADC-equivalent)
+2-tap DSP: -3 dB ~2216 Hz, gain at 1 kHz -0.58 dB
+3-tap DSP: -3 dB ~1477 Hz, gain at 1 kHz -1.32 dB
+4-tap DSP: -3 dB ~1107 Hz, gain at 1 kHz -2.42 dB
+5-tap DSP: -3 dB ~885 Hz, gain at 1 kHz -3.92 dB
+Static signed direction tests: PASS
+White-noise processing-gain checks: PASS (within 8% of theory)
